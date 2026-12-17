@@ -27,6 +27,7 @@ public class MainActivity extends AppCompatActivity implements NavigationDialog.
     static final String KEY_HIDE_NAVIGATION = "HIDE_NAVIGATION";
     static final String KEY_LAYOUT_NO_LIMITS = "LAYOUT_NO_LIMITS";
     static final String KEY_KEEP_SCREEN_ON = "KEEP_SCREEN_ON";
+    static final String KEY_OPEN_RESENT = "OPEN_RESENT";
 
     View root;
     WebView webView;
@@ -36,6 +37,7 @@ public class MainActivity extends AppCompatActivity implements NavigationDialog.
     boolean hideNavigation = false;
     boolean layoutNoLimits = false;
     boolean keepScreenOn = false;
+    boolean openRecent = false;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -92,6 +94,12 @@ public class MainActivity extends AppCompatActivity implements NavigationDialog.
     }
 
     @Override
+    public void onToggleOpenRecent(boolean openRecent) {
+        this.openRecent = openRecent;
+        saveData();
+    }
+
+    @Override
     public void onNavigationDialogDismiss() {
         updateSystemUiLayout();
     }
@@ -111,6 +119,7 @@ public class MainActivity extends AppCompatActivity implements NavigationDialog.
         navigationDialog.hideNavigation = hideNavigation;
         navigationDialog.layoutNoLimits = layoutNoLimits;
         navigationDialog.keepScreenOn = keepScreenOn;
+        navigationDialog.openResent = openRecent;
         navigationDialog.show(getFragmentManager(), null);
     }
 
@@ -140,6 +149,7 @@ public class MainActivity extends AppCompatActivity implements NavigationDialog.
         fullScreen = PreferenceConnector.readBoolean(this, KEY_FULL_SCREEN, false);
         layoutNoLimits = PreferenceConnector.readBoolean(this, KEY_LAYOUT_NO_LIMITS, false);
         keepScreenOn = PreferenceConnector.readBoolean(this, KEY_KEEP_SCREEN_ON, false);
+        openRecent = PreferenceConnector.readBoolean(this, KEY_OPEN_RESENT, false);
     }
 
     private void launchWebView() {
@@ -147,6 +157,9 @@ public class MainActivity extends AppCompatActivity implements NavigationDialog.
             Uri uri = getIntent().getData();
             if (uri != null) {
                 openURL(uri.toString());
+            }
+            if (openRecent && recentURLs.size() > 0) {
+                openURL(recentURLs.get(0));
             } else {
                 showNavigationDialog();
             }
@@ -165,6 +178,7 @@ public class MainActivity extends AppCompatActivity implements NavigationDialog.
         PreferenceConnector.writeBoolean(this, KEY_HIDE_NAVIGATION, hideNavigation);
         PreferenceConnector.writeBoolean(this, KEY_LAYOUT_NO_LIMITS, layoutNoLimits);
         PreferenceConnector.writeBoolean(this, KEY_KEEP_SCREEN_ON, keepScreenOn);
+        PreferenceConnector.writeBoolean(this, KEY_OPEN_RESENT, openRecent);
     }
 
     private void openURL(String url) {

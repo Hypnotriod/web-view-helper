@@ -22,6 +22,7 @@ public class NavigationDialog extends DialogFragment implements View.OnClickList
     boolean hideNavigation = false;
     boolean layoutNoLimits = false;
     boolean keepScreenOn = false;
+    boolean openResent = false;
     NavigationDialogListener dialogListener;
 
     Button openURLButton;
@@ -31,6 +32,7 @@ public class NavigationDialog extends DialogFragment implements View.OnClickList
     CheckBox keepScreenOnCheckbox;
     CheckBox hideNavigationCheckbox;
     CheckBox layoutNoLimitsCheckbox;
+    CheckBox openRecentCheckbox;
 
     Activity context;
 
@@ -49,6 +51,8 @@ public class NavigationDialog extends DialogFragment implements View.OnClickList
         void onToggleLayoutNoLimits(boolean layoutNoLimits);
 
         void onToggleKeepScreenOn(boolean keepScreenOn);
+
+        void onToggleOpenRecent(boolean openRecent);
 
         void onNavigationDialogDismiss();
     }
@@ -70,7 +74,6 @@ public class NavigationDialog extends DialogFragment implements View.OnClickList
         initComponents(view);
 
         alertDialog = builder.create();
-        alertDialog.setTitle(getResources().getString(R.string.navigation_dialog_name));
 
         return alertDialog;
     }
@@ -102,6 +105,10 @@ public class NavigationDialog extends DialogFragment implements View.OnClickList
         layoutNoLimitsCheckbox = view.findViewById(R.id.checkboxLayoutNoLimits);
         layoutNoLimitsCheckbox.setChecked(layoutNoLimits);
         layoutNoLimitsCheckbox.setOnClickListener(this);
+
+        openRecentCheckbox = view.findViewById(R.id.checkboxOpenRecent);
+        openRecentCheckbox.setChecked(openResent);
+        openRecentCheckbox.setOnClickListener(this);
     }
 
     public void onItemClick(int itemPosition) {
@@ -123,6 +130,8 @@ public class NavigationDialog extends DialogFragment implements View.OnClickList
             dialogListener.onToggleLayoutNoLimits(layoutNoLimitsCheckbox.isChecked());
         } else if (view.getId() == R.id.checkboxKeepScreenOn) {
             dialogListener.onToggleKeepScreenOn(keepScreenOnCheckbox.isChecked());
+        } else if (view.getId() == R.id.checkboxOpenRecent) {
+            dialogListener.onToggleOpenRecent(openRecentCheckbox.isChecked());
         }
     }
 
